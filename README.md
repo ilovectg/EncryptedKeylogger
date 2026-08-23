@@ -1,172 +1,458 @@
-# Encrypted Keylogger
+# 🔐 EncryptedKeylogger
 
-A secure Java application for capturing and encrypting keyboard inputs with AES-256 encryption. This educational project demonstrates keystroke logging, encryption, decryption, and GUI development using Java Swing.
+### Secure Keystroke Logging & Encryption — Built with Java
 
-## Features
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-17+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java"/>
+  <img src="https://img.shields.io/badge/Java%20Swing-GUI-5382A1?style=for-the-badge" alt="Swing"/>
+  <img src="https://img.shields.io/badge/AES-128%2F192%2F256-2E8B57?style=for-the-badge" alt="AES"/>
+  <img src="https://img.shields.io/badge/Status-Completed-2E8B57?style=for-the-badge" alt="Status"/>
+</p>
 
-✅ **Real-time Keystroke Capture** - Captures keyboard input in real-time  
-✅ **AES-256 Encryption** - Encrypts all keystrokes with 256-bit AES encryption  
-✅ **IV Support** - Uses random Initialization Vectors for enhanced security  
-✅ **Professional GUI** - User-friendly Swing interface with status indicators  
-✅ **Start/Stop Controls** - Easy logging management  
-✅ **Real-time Counter** - Displays total keystrokes captured  
-✅ **Decryption Viewer** - Decrypt and view captured keystrokes with correct key  
-✅ **Export Functionality** - Export logs to CSV or TXT format  
-✅ **Auto Backup** - Automatic backup when clearing logs  
-✅ **Timestamped Logs** - Each keystroke stored with timestamp  
+<p align="center">
+  <b>A desktop cybersecurity project exploring keyboard event handling, AES encryption, secure log storage, and GUI-based decryption.</b>
+</p>
 
-## Project Structure
+<p align="center">
+  <a href="https://github.com/ilovectg/EncryptedKeylogger">
+    <img src="https://img.shields.io/badge/View%20Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+  </a>
+</p>
 
+---
+
+## 🧠 What is this?
+
+**EncryptedKeylogger** is an educational Java application designed to demonstrate how keyboard events can be captured, encrypted, stored, and later decrypted through a desktop interface.
+
+Instead of storing captured information as plain text, the application encrypts the data using **AES** before writing it to the log.
+
+The project combines:
+
+```text
+Java Event Handling
+        +
+Java Swing
+        +
+AES Cryptography
+        +
+File I/O
+        +
+Log Management
+        =
+EncryptedKeylogger
 ```
-├── KeyloggerMain.java          # Main entry point with menu
-├── EncryptedKeyLogger.java      # Main GUI and logging component
-├── EncryptionUtils.java         # AES-256 encryption/decryption utilities
-├── LogManager.java              # Log file management and export
-├── DecryptorGUI.java            # Decryption viewer interface
-├── encrypted_keystrokes.log     # Encrypted keystroke log file
-└── backups/                     # Automatic backup folder
+
+> 🎓 Built as a cybersecurity and Java programming learning project.
+
+---
+
+## ✨ Highlights
+
+| 🔹 Feature               | 🔹 Description                                      |
+| ------------------------ | --------------------------------------------------- |
+| ⌨️ **Keystroke Capture** | Captures keyboard input through Java event handling |
+| 🔐 **AES Encryption**    | Protects captured data before storage               |
+| 🎲 **Random IV**         | Uses a unique initialization vector for encryption  |
+| 🖥️ **Desktop GUI**      | Java Swing-based graphical interface                |
+| ▶️ **Start / Stop**      | Control logging directly from the interface         |
+| 🔢 **Live Counter**      | Tracks captured keystrokes in real time             |
+| 🔓 **Decryption**        | View encrypted logs using the correct key           |
+| 📤 **Export**            | Export decrypted records when required              |
+| 🕒 **Timestamping**      | Associates records with capture time                |
+
+---
+
+# ⚙️ Tech Stack
+
+<p align="center">
+
+<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white"/>
+<img src="https://img.shields.io/badge/Swing-5382A1?style=flat-square&logo=java&logoColor=white"/>
+<img src="https://img.shields.io/badge/AES-2E8B57?style=flat-square"/>
+<img src="https://img.shields.io/badge/File%20I%2FO-444444?style=flat-square"/>
+<img src="https://img.shields.io/badge/Cryptography-6A5ACD?style=flat-square"/>
+
+</p>
+
+### Core Technologies
+
+* **Java**
+* **Java Swing**
+* **KeyListener**
+* **Java Cryptography Architecture**
+* **AES**
+* **File I/O**
+* **Base64 Encoding**
+
+---
+
+# 🔐 Encryption Design
+
+The application uses **AES symmetric encryption** to protect captured data.
+
+### Supported Key Sizes
+
+```text
+128-bit  → 16 bytes
+192-bit  → 24 bytes
+256-bit  → 32 bytes
 ```
 
-## How It Works
+### Encryption Flow
 
-1. **Launch Application**: Run `java KeyloggerMain`
-2. **Main Menu**: Choose "Start Keylogger" or "View Decrypted Logs"
-3. **Encryption Key**: Enter a 16, 24, or 32 character encryption key
-4. **Start Logging**: Click "Start" button to begin capturing keystrokes
-5. **Type Normally**: All typed text appears in GUI and is encrypted in background
-6. **View Logs**: Use "View" button to decrypt and read captured keystrokes
-7. **Export Data**: Export to CSV or TXT format for analysis
-8. **Clear Logs**: Clear logs with automatic backup creation
+```text
+┌───────────────────┐
+│  Keyboard Event   │
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│   Capture Input   │
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│ Generate Random IV│
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│   AES Encryption  │
+│    CBC + Padding  │
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│ Base64 Encoding   │
+└─────────┬─────────┘
+          │
+          ▼
+┌───────────────────┐
+│ Encrypted Storage │
+└───────────────────┘
+```
 
-## Technical Stack
+---
 
-- **Language**: Java (JDK 24)
-- **UI Framework**: Swing
-- **Encryption**: AES/CBC/PKCS5Padding (256-bit)
-- **Key Management**: User-specified keys (16, 24, or 32 bytes)
+# 🏗️ Application Architecture
 
-## Compilation & Execution
+```text
+                     ┌─────────────────┐
+                     │  KeyloggerMain  │
+                     └────────┬────────┘
+                              │
+                              ▼
+                  ┌──────────────────────┐
+                  │ EncryptedKeyLogger   │
+                  │      Swing GUI       │
+                  └──────────┬───────────┘
+                             │
+                     Keyboard Events
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │   EncryptionUtils    │
+                  │      AES Engine      │
+                  └──────────┬───────────┘
+                             │
+                       Encrypted Data
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │     LogManager       │
+                  │ Storage & Export     │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                     Encrypted Logs
+                             │
+                             │ Correct Key
+                             ▼
+                  ┌──────────────────────┐
+                  │    DecryptorGUI      │
+                  │  Decryption Viewer   │
+                  └──────────────────────┘
+```
 
-### Requirements
-- Java Development Kit (JDK) 8 or higher
-- Windows/Linux/Mac OS
+---
 
-### Compile
+# 📂 Project Structure
+
+```text
+EncryptedKeylogger/
+│
+├── 🔹 KeyloggerMain.java
+│      └── Application entry point
+│
+├── 🔹 EncryptedKeyLogger.java
+│      └── Main GUI & keyboard event handling
+│
+├── 🔹 EncryptionUtils.java
+│      └── AES encryption & decryption
+│
+├── 🔹 LogManager.java
+│      └── Log storage, timestamps & export
+│
+├── 🔹 DecryptorGUI.java
+│      └── Encrypted log viewer & decryption
+│
+├── 📄 .gitignore
+└── 📘 README.md
+```
+
+---
+
+# 🚀 Getting Started
+
+## 1️⃣ Clone
+
+```bash
+git clone https://github.com/ilovectg/EncryptedKeylogger.git
+```
+
+```bash
+cd EncryptedKeylogger
+```
+
+## 2️⃣ Compile
+
 ```bash
 javac *.java
 ```
 
-### Run
+## 3️⃣ Run
+
 ```bash
 java KeyloggerMain
 ```
 
-## Default Encryption Key
-```
-MySecureKey123456
-```
-(16 characters - 128-bit AES)
-
-## Security Notes
-
-⚠️ **Educational Purpose Only** - This project is for learning encryption and GUI development.
-
-- Uses AES/CBC/PKCS5Padding for encryption
-- Supports 128-bit (16 chars), 192-bit (24 chars), and 256-bit (32 chars) keys
-- Each keystroke uses a random IV (Initialization Vector)
-- Base64 encoding for safe storage
-- Only user with correct key can decrypt logs
-
-## File Descriptions
-
-### KeyloggerMain.java
-- Entry point of the application
-- Displays main menu with options
-- Handles key input dialog
-- Shows application information
-
-### EncryptedKeyLogger.java
-- Main GUI window for keystroke capture
-- Implements KeyListener for keyboard input
-- Manages logging start/stop
-- Displays real-time keystroke counter and status
-- Handles export and clear operations
-
-### EncryptionUtils.java
-- AES-256 encryption and decryption utilities
-- Generates random keys
-- Handles IV management
-- Provides encrypt() and decrypt() methods
-
-### LogManager.java
-- Manages keystroke log file operations
-- Creates timestamped log entries
-- Exports logs to CSV and TXT formats
-- Creates and manages backups
-- Counts total keystrokes
-
-### DecryptorGUI.java
-- Displays decrypted keystrokes in separate window
-- Allows copying decrypted text to clipboard
-- Provides save functionality
-- Shows keystroke count
-
-## Example Output
-
-### Encrypted Log File
-```
-2026-05-07 10:30:45 | rO8N2x5K9pL+vQmJhGfE==
-2026-05-07 10:30:46 | tF6P3qMk7sX8wBvCdH+N==
-```
-
-### Decrypted Output
-```
-2026-05-07 10:30:45 | A
-2026-05-07 10:30:46 | B
-```
-
-## Usage Example
-
-1. Start the application
-2. Click "Start Keylogger"
-3. Enter key: `MySecureKey123456`
-4. Type: "Hello World"
-5. Click "View" → All text decrypts to: "Hello World"
-6. Click "Export" → Choose CSV or TXT
-
-## Future Enhancements
-
-- [ ] Database support (SQLite/MySQL)
-- [ ] Multi-user support
-- [ ] Advanced filtering and search
-- [ ] Statistics dashboard
-- [ ] Cloud backup integration
-- [ ] Stealth mode with hidden window
-- [ ] Keyboard layout support for different languages
-
-## Educational Value
-
-This project teaches:
-- Java GUI development with Swing
-- Encryption and decryption concepts
-- Event handling (KeyListener)
-- File I/O operations
-- Multi-threading basics
-- Cryptographic libraries usage
-- Application architecture design
-
-## License
-
-Educational project - For learning purposes only
-
-## Author
-
-Created for Information Security project
-
-## Disclaimer
-
-⚠️ This software is provided for educational purposes only. Unauthorized keystroke logging or monitoring of others' devices without consent is illegal in most jurisdictions. Users are responsible for complying with all applicable laws and regulations.
+> Requires **JDK 8+**. JDK 17+ is recommended for development.
 
 ---
 
-**Repository**: https://github.com/ilovectg/EncryptedKeylogger
+# 🔑 Key Management
+
+The project supports AES keys of different sizes:
+
+```text
+AES-128
+AES-192
+AES-256
+```
+
+The encryption key is required to decrypt the stored information.
+
+### Important
+
+Never commit:
+
+```text
+❌ Passwords
+❌ Private keys
+❌ Encryption secrets
+❌ Real captured data
+❌ Generated log files
+```
+
+Use a dedicated test key when experimenting with the project.
+
+---
+
+# 🧩 Core Components
+
+### `KeyloggerMain`
+
+The application entry point responsible for launching the application and connecting the main components.
+
+### `EncryptedKeyLogger`
+
+The primary GUI component.
+
+Responsible for:
+
+* Keyboard event handling
+* Start / Stop controls
+* Status display
+* Keystroke counter
+* Log operations
+
+### `EncryptionUtils`
+
+The cryptographic layer.
+
+Responsible for:
+
+* AES encryption
+* AES decryption
+* Key handling
+* IV generation
+* Encoded ciphertext
+
+### `LogManager`
+
+Handles:
+
+* Encrypted log storage
+* Timestamp management
+* Log operations
+* Export functionality
+* Record management
+
+### `DecryptorGUI`
+
+Provides a graphical interface for:
+
+* Loading encrypted logs
+* Entering the correct key
+* Decrypting records
+* Viewing recovered data
+
+---
+
+# 🧪 Example
+
+### Input
+
+```text
+Hello
+```
+
+### Encryption
+
+```text
+AES + Random IV
+        ↓
+Encrypted Ciphertext
+```
+
+### Storage
+
+```text
+Timestamp | Encoded Ciphertext
+```
+
+### Decryption
+
+```text
+Encrypted Ciphertext
+        ↓
+   Correct Key
+        ↓
+      AES
+        ↓
+     Hello
+```
+
+---
+
+# 🎯 What I Learned
+
+Building this project helped explore several concepts beyond basic Java programming:
+
+```text
+                    Java
+                      │
+       ┌──────────────┼──────────────┐
+       ▼              ▼              ▼
+    Swing        Event Handling   File I/O
+       │              │              │
+       └──────────────┼──────────────┘
+                      ▼
+                Cryptography
+                      │
+              ┌───────┴───────┐
+              ▼               ▼
+             AES             IV
+              │               │
+              └───────┬───────┘
+                      ▼
+               Secure Storage
+```
+
+### Key Learning Areas
+
+* Object-Oriented Programming
+* Java Swing
+* Event-driven programming
+* Keyboard event handling
+* File management
+* Symmetric cryptography
+* AES encryption/decryption
+* Initialization vectors
+* Data encoding
+* GUI application architecture
+
+---
+
+# 🔮 Future Improvements
+
+* [ ] Replace CBC with authenticated encryption such as **AES-GCM**
+* [ ] Add secure password-based key derivation
+* [ ] Implement secure key storage
+* [ ] Add key rotation
+* [ ] Add encrypted database storage
+* [ ] Add log search and filtering
+* [ ] Add automated unit tests
+* [ ] Improve error handling
+* [ ] Add accessibility improvements to the GUI
+
+---
+
+# ⚠️ Ethical & Legal Disclaimer
+
+This project is created **strictly for educational purposes**.
+
+Keystroke logging can expose extremely sensitive information. Unauthorized monitoring of another person's device may violate privacy laws and applicable regulations.
+
+### Use this project only:
+
+✅ On your own device
+✅ In a controlled laboratory environment
+✅ For authorized security research
+✅ With explicit informed consent
+
+### Never use it for:
+
+❌ Credential theft
+❌ Unauthorized surveillance
+❌ Privacy invasion
+❌ Monitoring someone without consent
+
+**Responsible use of cybersecurity knowledge is essential.**
+
+---
+
+# 📌 Project Status
+
+```text
+🟢 Development: Completed
+🟢 Core Features: Implemented
+🟢 Encryption: Implemented
+🟢 GUI: Implemented
+🟢 Decryption: Implemented
+```
+
+---
+
+# 👨‍💻 Author
+
+### **Sadia Nur Safa**
+
+Java • Cybersecurity • Software Development
+
+<p align="left">
+  <a href="https://github.com/ilovectg">
+    <img src="https://img.shields.io/badge/GitHub-ilovectg-181717?style=for-the-badge&logo=github" alt="GitHub"/>
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <b>🔐 Learn. Build. Secure.</b>
+</p>
+
+<p align="center">
+  ⭐ If you found this project interesting, consider giving it a star!
+</p>
